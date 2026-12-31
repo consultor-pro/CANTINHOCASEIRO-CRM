@@ -1,8 +1,8 @@
-const C='cantinho-v3';
-const A=['./','./index.html','./manifest.json','./icon-192.png','./icon-512.png','./icon-180.png'];
+const C='cantinho-v4';
+const A=['./','./index.html','./manifest.json','./icon-192.png','./icon-512.png','./icon-180.png','./supabase-2.45.4.js','./xlsx-0.18.5.min.js'];
 const CDN=['cdn.jsdelivr.net','cdnjs.cloudflare.com','fonts.googleapis.com','fonts.gstatic.com'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(A)));self.skipWaiting()});
-self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))));self.clients.claim()});
+self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('cantinho-')&&x!==C).map(x=>caches.delete(x)))));self.clients.claim()});
 self.addEventListener('fetch',e=>{
   if(e.request.method!=='GET')return;
   const u=new URL(e.request.url);
